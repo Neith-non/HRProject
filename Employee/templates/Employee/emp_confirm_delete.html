@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card border-danger shadow mt-4">
+    <div class="card-header bg-danger text-white">
+        <h2 class="mb-0">Confirm Deletion</h2>
+    </div>
+    <div class="card-body">
+        <p class="lead">Are you sure you want to delete the employee <strong>{{ object.ename }}</strong>?</p>
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger px-4">Yes, Delete</button>
+            <a href="{% url 'emp-list' %}" class="btn btn-secondary px-4">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

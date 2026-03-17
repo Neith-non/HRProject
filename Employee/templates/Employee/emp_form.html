@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+{% block content %}
+<h2>{% if form.instance.pk %}Edit{% else %}Add{% endif %} Employee</h2>
+<div class="card shadow-sm mt-3">
+    <div class="card-body">
+        <form method="post">
+            {% csrf_token %}
+            {{ form|crispy }}
+            <div class="mt-3">
+                <a href="{% url 'emp-list' %}" class="btn btn-secondary">Cancel</a>
+                <button type="submit" class="btn btn-primary px-4">Save Employee</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

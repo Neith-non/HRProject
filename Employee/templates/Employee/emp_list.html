@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="text-success fw-bold"><i class="bi bi-people"></i> Employees</h2>
+    <div>
+        <a href="{% url 'emp-create' %}" class="btn btn-outline-success shadow-sm"><i class="bi bi-plus-circle"></i> Add Employee</a>
+        <a href="{% url 'dept-list' %}" class="btn btn-outline-info shadow-sm ms-2"><i class="bi bi-building"></i> View Departments</a>
+        <a href="{% url 'projass-list' %}" class="btn btn-outline-danger shadow-sm ms-2"><i class="bi bi-person-workspace"></i> View Assignments</a>   
+        <a href="{% url 'proj-list' %}" class="btn btn-outline-warning shadow-sm ms-2"><i class="bi bi-folder"></i> View Projects</a>
+    </div>
+</div>
+
+<div class="card bg-dark shadow border-success" style="border-top: 4px solid #198754;">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-dark table-hover mb-0">
+                <thead>
+                    <tr class="border-bottom border-success">
+                        <th class="text-success">ID</th>
+                        <th class="text-success">Name</th>
+                        <th class="text-success">Job</th>
+                        <th class="text-success">Department</th>
+                        <th class="text-center text-success">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for emp in emps %}
+                    <tr>
+                        <td class="align-middle">{{ emp.empno }}</td>
+                        <td class="align-middle">
+                            <a href="{% url 'emp-detail' emp.pk %}" class="text-decoration-none text-light fw-bold">{{ emp.ename }}</a>
+                        </td>
+                        <td class="align-middle">{{ emp.job }}</td>
+                        <td class="align-middle">{{ emp.deptno.dname }}</td>
+                        <td class="text-center align-middle">
+                            <a href="{% url 'emp-update' emp.pk %}" class="btn btn-sm btn-outline-warning" title="Edit"><i class="bi bi-pencil-square"></i></a>
+                            <a href="{% url 'emp-delete' emp.pk %}" class="btn btn-sm btn-outline-danger" title="Delete"><i class="bi bi-trash"></i></a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" class="text-center text-muted py-4">No employees found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

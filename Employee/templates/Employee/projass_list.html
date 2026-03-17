@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="text-danger fw-bold"><i class="bi bi-person-workspace"></i> Project Assignments</h2>
+    <div>
+        <a href="{% url 'projass-create' %}" class="btn btn-outline-danger shadow-sm"><i class="bi bi-plus-circle"></i> Assign Employee</a>
+        <a href="{% url 'dept-list' %}" class="btn btn-outline-info shadow-sm ms-2"><i class="bi bi-building"></i> View Departments</a>
+        <a href="{% url 'proj-list' %}" class="btn btn-outline-warning shadow-sm ms-2"><i class="bi bi-folder"></i> View Projects</a>
+        <a href="{% url 'emp-list' %}" class="btn btn-outline-success shadow-sm ms-2"><i class="bi bi-people"></i> View Employees</a>
+    </div>
+</div>
+
+<div class="card bg-dark shadow border-danger" style="border-top: 4px solid red;">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-dark table-hover mb-0">
+                <thead>
+                    <tr class="border-bottom border-danger">
+                        <th class="text-danger">ID</th>
+                        <th class="text-danger">Employee</th>
+                        <th class="text-danger">Project</th>
+                        <th class="text-danger">Role</th>
+                        <th class="text-danger">Rate</th>
+                        <th class="text-danger">Payment Mode</th>
+                        <th class="text-center text-danger">Date Assigned</th>
+                        <th class="text-center text-danger">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for pj in projass %}
+                    <tr>
+                        <td class="align-middle">{{ pj.id }}</td>
+                        <td class="align-middle">
+                            <a href="{% url 'projass-detail' pj.pk %}" class="text-decoration-none text-light fw-bold">
+                                {{ pj.empid }}
+                            </a>
+                        </td>
+                        <td class="align-middle">{{ pj.projid }}</td>
+                        <td class="align-middle">{{ pj.role }}</td>
+                        <td class="align-middle">${{ pj.rate }}</td>
+                        <td class="align-middle">
+                            <span class="badge bg-secondary">{{ pj.get_modeofpayment_display }}</span>
+                        </td>
+                        <td class="align-middle text-center">{{ pj.dateassigned }}</td>
+                        <td class="text-center align-middle">
+                            <a href="{% url 'projass-update' pj.pk %}" class="btn btn-sm btn-outline-warning" title="Edit"><i class="bi bi-pencil-square"></i></a>
+                            <a href="{% url 'projass-delete' pj.pk %}" class="btn btn-sm btn-outline-danger" title="Delete"><i class="bi bi-trash"></i></a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="8" class="text-center text-muted py-4">No project assignments found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
